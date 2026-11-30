@@ -159,7 +159,9 @@ Every challenge was solved through its intended path with the real C code on a L
 
 Both APKs on the releases page were then run on two x86_64 emulators, Android 15 and Android 14. On the Android 14 emulator they also ran with their arm64-v8a libraries, which that system image translates to x86_64. In each of these six runs seven challenges were solved inside the app process. Challenge 04 passed six of its seven checks and needs its ptrace check bypassed, as described above.
 
-It has not been tested on ARM hardware, and translated ARM64 code says nothing about the timing of a real ARM CPU. The armeabi-v7a and x86 libraries were built and not run. The 64-bit libraries are linked for 16 KB memory pages and both APKs pass the 16 KB check of `zipalign`. A device that runs with 16 KB pages has not been tried.
+I have not run it on ARM hardware myself, and translated ARM64 code says nothing about the timing of a real ARM CPU. The armeabi-v7a and x86 libraries were built and not run. The 64-bit libraries are linked for 16 KB memory pages and both APKs pass the 16 KB check of `zipalign`. A device that runs with 16 KB pages has not been tried.
+
+One result comes from a real phone. [C4l1b4n](https://github.com/C4l1b4n) ran version 2.2 on a Samsung Galaxy A70 and reported that gate 3 of challenge 03 opened from a Frida script, with a second thread that wrote after a delay of 100 ms. A delay of 1000 ms was too long. Both results fit a window of 250 ms. An earlier report from the same player, that a second thread never got its write in, is why the gate has a window of fixed length.
 
 ## Maintaining the flags
 
